@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Management</title>
+  <link rel="stylesheet" href="../css/productsmanagement.css">
+  <script defer src="../script/productsmanagement.js"></script>
+  <script defer>
+    // Admin login check
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (!user || user.role !== "admin") {
+      alert("You must be logged in as an admin!");
+      window.location.href = "login.html"; // redirect if not admin
+    }
+  </script>
+</head>
+<body>
+
+<!-- EDIT PRODUCT MODAL -->
+<div id="editProductModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeEditModal()">&times;</span>
+    <h3>Edit Product</h3>
+
+    <label>Product Name:</label>
+    <input type="text" id="edit-name">
+
+    <label>Price:</label>
+    <input type="text" id="edit-price">
+
+    <label>Description:</label>
+    <textarea id="edit-desc" rows="3"></textarea>
+
+    <label>Image URL:</label>
+    <input type="text" id="edit-img">
+
+    <button id="save-edit-btn">Save Changes</button>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div id="addProductModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeAddProductModal()">&times;</span>
+    <h3>Add New Product</h3>
+
+    <label>Product Name:</label>
+    <input type="text" id="new-name">
+
+    <label>Price:</label>
+    <input type="text" id="new-price">
+
+    <label>Description:</label>
+    <textarea id="new-desc" rows="3"></textarea>
+
+    <label>Image URL:</label>
+    <input type="text" id="new-img">
+
+    <button id="add-product-btn">Add Product</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <img src="../image/truetastelogo.png" alt="Logo" style="height:40px; vertical-align: middle;">
+    <h2>True<span>Taste</span></h2>
+  </div>
+
+  <div class="admin">
+    <span>Admin</span>
+    <a href="login.html" class="logout" onclick="localStorage.removeItem('loggedInUser')">Logout</a>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h3>Dashboard</h3>
+    <a href="admin.html" class="sidebar-btn">Admin Dashboard</a>
+    <a href="ordermanagement.html" class="sidebar-btn">Order Management</a>
+    <button id="open-add-product" class="sidebar-btn">Add Product</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <h2>Product Management</h2>
+
+    <div class="products-container">
+      <!-- PRODUCT CARDS -->
+      <div class="product" data-name="Beyond Burger" data-price="₱350.50" data-desc="The Beyond Burger is a plant-based burger designed to taste like beef.">
+        <img src="../image/beyondburger.png" alt="Beyond Burger">
+        <div class="info">
+          <h3>Beyond Burger</h3>
+          <p class="price">₱350.50</p>
+          <p class="description">The Beyond Burger is a plant-based burger designed to taste like beef.</p>
+          <button class="edit-btn">Edit</button>
+          <button class="delete-product-btn">Delete</button>
+        </div>
+      </div>
+
+      <div class="product" data-name="Cerebelly" data-price="₱205.09" data-desc="Cerebelly makes baby food designed to support brain development.">
+        <img src="../image/cerebelly.png" alt="Cerebelly">
+        <div class="info">
+          <h3>Cerebelly</h3>
+          <p class="price">₱205.09</p>
+          <p class="description">Cerebelly makes baby food designed to support brain development.</p>
+          <button class="edit-btn">Edit</button>
+          <button class="delete-product-btn">Delete</button>
+        </div>
+      </div>
+
+      <div class="product" data-name="Good & Gather" data-price="₱400" data-desc="Good & Gather is a food and beverage brand with a wide variety of products.">
+        <img src="../image/good&gather.png" alt="Good & Gather">
+        <div class="info">
+          <h3>Good & Gather</h3>
+          <p class="price">₱400</p>
+          <p class="description">Good & Gather is a food and beverage brand with a wide variety of products.</p>
+          <button class="edit-btn">Edit</button>
+          <button class="delete-product-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Freshness You Trust
+</footer>
+
+</body>
+</html>

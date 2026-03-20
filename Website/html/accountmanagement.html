@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Management</title>
+  <link rel="stylesheet" href="../css/accountmanagement.css">
+  <script defer>
+    // Get logged-in user
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    // Redirect if not logged in
+    if (!user) {
+      alert("You must be logged in!");
+      window.location.href = "login.html";
+    }
+
+    // Redirect admin away from customer page
+    if (user && user.role === "admin") {
+      alert("Admins cannot access the customer account page.");
+      window.location.href = "admin.html";
+    }
+
+    // If customer, allow access
+    if (user && user.role === "customer") {
+      console.log("Customer is logged in");
+    }
+  </script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <img src="../image/truetastelogo.png" alt="Logo">
+    <h2>True<span>Taste</span></h2>
+  </div>
+
+  <nav>
+    <a href="#">Products</a>
+    <a href="#">What’s New</a>
+    <a href="#">FAQs</a>
+  </nav>
+
+  <!-- Changed from "My Profile" to Logout -->
+  <div class="profile">
+    <a href="login.html" style="color: white; text-decoration: none;" onclick="localStorage.removeItem('loggedInUser');">Logout</a>
+  </div>
+</header>
+
+<hr>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+  <h2 class="section-title">Account Management</h2>
+
+  <div class="card">
+    <div class="row"><span>First Name</span> <button>Edit</button></div>
+    <div class="row"><span>Surname</span> <button>Edit</button></div>
+    <div class="row"><span>Email</span> <button>Edit</button></div>
+    <div class="row"><span>Phone Number</span> <button>Edit</button></div>
+    <div class="row"><span>Address</span> <button>Edit</button></div>
+  </div>
+
+  <h2 class="section-title">Account Connections</h2>
+
+  <div class="card">
+    <div class="row"><span>Facebook</span> <span class="status">Unconnected</span></div>
+    <div class="row"><span>Google</span> <span class="status">Unconnected</span></div>
+  </div>
+
+  <h2 class="section-title">Payments & Orders</h2>
+
+  <div class="card">
+    <div class="row"><span>Payment Method (Visa)</span> <button>Edit</button></div>
+    <div class="row"><span>Order History</span> <button>View</button></div>
+  </div>
+
+  <div class="card">
+    <h3>Loyalty Program</h3>
+    <p>You have not signed up for our loyalty program</p>
+    <button>Learn More</button>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <h3>Freshness You Trust</h3>
+
+  <div class="footer-links">
+    <div>
+      <h4>Features</h4>
+      <p>Core features</p>  
+      <p>Pro experience</p>
+      <p>Integrations</p>
+    </div>
+
+    <div>
+      <h4>Learn more</h4>
+      <p>Blog</p>
+      <p>Case studies</p>
+      <p>Customer stories</p>
+    </div>
+
+    <div>
+      <h4>Support</h4>
+      <p>Contact</p>
+      <p>Support</p>
+      <p>Legal</p>
+    </div>
+  </div>
+
+</footer>
+
+</body>
+</html>

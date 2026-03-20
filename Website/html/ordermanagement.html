@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Management</title>
+  <link rel="stylesheet" href="../css/ordermanagement.css">
+  <script defer src="../script/ordermanagement.js"></script>
+  <script defer>
+    // Admin check
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (!user || user.role !== "admin") {
+      alert("You must be logged in as an admin!");
+      window.location.href = "login.html"; // redirect if not admin
+    }
+  </script>
+</head>
+
+<body>
+
+<!-- ORDER MODAL -->
+<div id="orderModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <h3>Order Details</h3>
+    <p><strong>Order ID:</strong> <span id="modal-id"></span></p>
+    <p><strong>Customer:</strong> <span id="modal-customer"></span></p>
+    <p><strong>Address:</strong> <span id="modal-address"></span></p>
+    <p><strong>Order:</strong> <span id="modal-order"></span></p>
+    <p><strong>Total:</strong> <span id="modal-total"></span></p>
+    <p>
+      <strong>Status:</strong> 
+      <span id="modal-status"></span>
+      <select id="status-select" onchange="updateStatus()">
+        <option>Pending</option>
+        <option>Accepted</option>
+        <option>Declined</option>
+        <option>Delivered</option>
+      </select>
+    </p>
+  </div>
+</div>
+
+<!-- ADD ORDER MODAL -->
+<div id="addOrderModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeAddModal()">&times;</span>
+    <h3>Add New Order</h3>
+
+    <label>Order ID:</label>
+    <input type="text" id="new-order-id" placeholder="#00000">
+
+    <label>Customer Name:</label>
+    <input type="text" id="new-customer" placeholder="Customer Name">
+
+    <label>Address:</label>
+    <input type="text" id="new-address" placeholder="Address">
+
+    <label>Order Details:</label>
+    <input type="text" id="new-order" placeholder="Order items">
+
+    <label>Total:</label>
+    <input type="text" id="new-total" placeholder="₱0.00">
+
+    <label>Status:</label>
+    <select id="new-status">
+      <option>Pending</option>
+      <option>Accepted</option>
+      <option>Declined</option>
+      <option>Delivered</option>
+    </select>
+
+    <button id="add-order-submit">Add Order</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <img src="../image/truetastelogo.png" alt="Logo" style="height:40px;">
+    <h2>True<span>Taste</span></h2>
+  </div>
+
+  <div class="admin">
+    <span>Admin</span>
+    <a href="login.html" class="logout" onclick="localStorage.removeItem('loggedInUser')">Logout</a>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Dashboard</h3>
+    <a href="admin.html" class="sidebar-btn">Dashboard</a>
+    <a href="productsmanagement.html" class="sidebar-btn">Product Management</a>
+    <button id="add-order-btn">Add Order</button>
+  </aside>
+
+  <main class="main">
+    <h2 style="text-align:center;">Order Management</h2>
+    <div class="orders-container">
+
+      <!-- SAMPLE ORDERS -->
+      <div class="order-card" data-id="#14567" data-customer="Juan Dela Cruz" data-address="123 Maginhawa St., Quezon City" data-order="Beyond Burger (1)" data-total="₱350.50" data-status="Delivered" style="border-color: green;">
+        <p><strong>Order ID:</strong> #14567</p>
+        <p><strong>Status:</strong> <span class="status">Delivered</span></p>
+        <button class="view-btn">View Order</button>
+        <button class="delete-btn">Delete</button>
+      </div>
+
+      <div class="order-card" data-id="#24567" data-customer="Thoman Tan" data-address="34 Quarino St., Quezon City" data-order="Good & Gather (1), Beyond Burger (2)" data-total="₱906.09" data-status="For Delivery" style="border-color: orange;">
+        <p><strong>Order ID:</strong> #24567</p>
+        <p><strong>Status:</strong> <span class="status">For Delivery</span></p>
+        <button class="view-btn">View Order</button>
+        <button class="delete-btn">Delete</button>
+      </div>
+
+      <div class="order-card" data-id="#84055" data-customer="Christina De Guzman" data-address="67 Gonzales St., Quezon City" data-order="Cerebelly (1)" data-total="₱400.00" data-status="Cancelled" style="border-color: red;">
+        <p><strong>Order ID:</strong> #84055</p>
+        <p><strong>Status:</strong> <span class="status">Cancelled</span></p>
+        <button class="view-btn">View Order</button>
+        <button class="delete-btn">Delete</button>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<footer class="footer">
+  Freshness You Trust
+</footer>
+
+</body>
+</html>

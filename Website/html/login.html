@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="../css/login.css">
+  <script defer src="../script/login.js"></script>
+</head>
+<body>
+
+<div class="frame">
+  <div class="group">
+    <h2 class="title">Login</h2>
+
+    <!-- Email & Password -->
+    <input class="input" type="email" placeholder="Email" id="username">
+    <input class="input" type="password" placeholder="Password" id="password">
+
+    <!-- Login Button -->
+    <button class="login-btn" id="login-btn">Login</button>
+    <p id="login-msg" style="color:red; margin-top:10px;"></p>
+
+    <!-- Divider -->
+    <div class="divider">
+      <hr>
+      <span>or</span>
+      <hr>
+    </div>
+
+    <!-- Third-party login buttons -->
+    <button class="google-btn">
+      <img src="../image/google.png" alt="Google Icon" class="btn-icon">
+      Login with Google
+    </button>
+    
+    <button class="facebook-btn">
+      <img src="../image/facebook.png" alt="Facebook Icon" class="btn-icon">
+      Login with Facebook
+    </button>
+
+    <!-- Sign up link -->
+    <p class="signup">
+      Don’t have an account?
+      <a href="signup.html">Create one!</a>
+    </p>
+
+    <p class="security">
+      Your data is protected with 256-bit SSL encryption.
+    </p>
+
+  </div>
+</div>
+
+</body>
+</html>
